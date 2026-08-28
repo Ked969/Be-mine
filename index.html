@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Benim Olur Musun?</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffe6e6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+        .container {
+            padding: 30px 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            max-width: 360px;
+            width: 85%;
+            z-index: 2;
+        }
+        h1 {
+            color: #ff4d6d;
+            margin-bottom: 30px;
+            font-size: 22px;
+        }
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            min-height: 110px;
+            position: relative;
+        }
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 150px;
+            transition: transform 0.1s ease;
+        }
+        #yesBtn {
+            background-color: #38b000;
+            color: white;
+            z-index: 3;
+        }
+        #noBtn {
+            background-color: #ff4d6d;
+            color: white;
+            position: absolute;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="questionText">Benim olur musun? ❤️</h1>
+        <div class="buttons" id="btnContainer">
+            <button id="yesBtn">Evet</button>
+            <button id="noBtn">Hayır</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const questionText = document.getElementById('questionText');
+        const btnContainer = document.getElementById('btnContainer');
+
+        function setInitialPosition() {
+            const yesRect = yesBtn.getBoundingClientRect();
+            const containerRect = btnContainer.getBoundingClientRect();
+            
+            noBtn.style.left = (yesRect.left - containerRect.left) + 'px';
+            noBtn.style.top = (yesRect.bottom - containerRect.top + 15) + 'px';
+        }
+        
+        window.addEventListener('load', setInitialPosition);
+        window.addEventListener('resize', setInitialPosition);
+
+        function moveButton(e) {
+            if(e) e.preventDefault();
+            
+            noBtn.style.position = 'fixed';
+            
+            const btnRect = noBtn.getBoundingClientRect();
+            const maxX = window.innerWidth - btnRect.width - 20;
+            const maxY = window.innerHeight - btnRect.height - 20;
+            const randomX = Math.max(20, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(20, Math.floor(Math.random() * maxY));
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', moveButton);
+
+        yesBtn.addEventListener('click', () => {
+            questionText.innerHTML = "Yeeeyy! Seni çok seviyorum! 💖✨";
+            btnContainer.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
+
